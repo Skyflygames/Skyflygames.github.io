@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#07101b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Skyfall Squadron">
-<meta property="og:description" content="Free 6 vs 6 fighter jet dogfights in your phone browser.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307101b'/%3E%3Cpath d='M16 3l3 11 11 8v3l-11-3-1 5 3 3v1l-5-1-5 1v-1l3-3-1-5-11 3v-3l11-8z' fill='%23ffb23e'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Skyfall Squadron: free 3D fighter jet game</title>
 <meta name="description" content="A mobile landscape first-person jet combat game: 6 vs 6 dogfights with bot teammates on mountain, city and ocean maps. Touch joystick, throttle bar, machine gun, rockets and flares, with five unlockable fighter planes.">
 <link rel="stylesheet" href="style.css">
@@ -28,21 +28,25 @@
  <button class="small" id="turn" data-turn>ROTATE</button>
 </div>
 <div class="screen" id="menu">
- <div class="top"><h1>Skyfall Squadron</h1><div id="pts"></div><button class="small" data-turn>Rotate screen</button><button class="go" id="start">Take off</button></div>
+ <div class="top"><h1>Skyfall Squadron</h1><div id="pts"></div><button class="small" data-turn>Rotate screen</button><button class="go" id="online">Play online</button><button class="go" id="start">Take off</button></div>
+ <p id="note" role="status" style="margin:6px 0 0;color:var(--amber);font-size:13px"></p>
  <h2>Map</h2><div class="grid" id="maps"></div>
  <h2>Hangar</h2><div class="grid" id="planes"></div>
- <p style="font-size:12px;color:#9fc3df;margin:8px 0">Stick up climbs, stick down dives. Drag the right bar for speed: top is afterburner, bottom stalls. Kill or sink = 50 points. First team to 25 jet kills wins. Crashing kills you. Your hull repairs itself after 4 seconds without a hit.</p>
+ <p style="font-size:12px;color:#9fc3df;margin:8px 0">Stick up climbs or aims up. The right bar sets jet speed: top is afterburner, bottom stalls. Fly through glowing rings for power-ups. Kill or sink = 50 points. Matches last 3 minutes, or first team to 50 kills. A tie adds 30 seconds. Crashes leave craters and bring buildings down. Play online waits 35 seconds for people on the same map, then bots fill the empty seats. Crashing or colliding with a plane destroys you. Blue force fields mark the edge of the map.</p>
+ <p id="iosfs" hidden style="font-size:12px;color:var(--amber)">For full screen on iPhone: tap Share, then Add to Home Screen, and open the game from that icon.</p>
 </div>
 <div class="screen center" id="loading" hidden><h1 id="loadtxt">Building world</h1></div>
-<div class="screen center" id="pmenu" hidden><h1>Paused</h1><button class="go" id="resume">Resume</button><button class="small" id="quit">Quit to menu</button></div>
+<div class="screen center" id="lobby" hidden><h1 id="lobt"></h1><div id="lobs"></div><button class="small" id="leave">Cancel</button></div>
+<div class="screen center" id="pmenu" hidden><h1 id="pmt">Paused</h1><button class="go" id="resume">Resume</button><button class="small" id="quit">Quit to menu</button></div>
 <div class="screen center" id="end" hidden><h1 id="endt"></h1><div id="ends"></div><button class="go" id="again">Back to menu</button></div>
 </div>
 <script src="core.js"></script>
 <script src="world.js"></script>
 <script src="graphics.js"></script>
 <script src="meshes.js"></script>
+<script src="sound.js"></script>
 <script src="game.js"></script>
+<script src="online.js"></script>
 <script src="main.js"></script>
-
 </body>
 </html>
